@@ -112,7 +112,7 @@ export const mediaManifest: Record<string, { width: number; height: number; byte
   "/videos/design.mp4": {
     "width": 0,
     "height": 0,
-    "bytes": 872110
+    "bytes": 909603
   },
   "/videos/water-ripple-poster.jpg": {
     "width": 1920,
