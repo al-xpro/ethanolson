@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useLenis } from "lenis/react";
 import { site } from "@/content/site";
 import { SocialLinks, activeSocials } from "@/components/ui/SocialLinks";
@@ -52,16 +53,26 @@ export default function Footer() {
     } else window.scrollTo(0, end);
   }, [lenis]);
 
-  const revealOnFocus = () => {
-    if (reveal) scrollToEnd();
+  // Only keyboard focus: a click lands on a link that's already on screen
+  const following = useRef(false);
+  const revealOnFocus = (event: React.FocusEvent<HTMLElement>) => {
+    following.current = reveal && event.target.matches(":focus-visible");
+    if (following.current) scrollToEnd();
   };
+
+  // The footer stays mounted between pages, and a link keeps its focus after taking the
+  // visitor to the next page: that page starts at the top, not at the footer
+  const pathname = usePathname();
+  useEffect(() => {
+    following.current = false;
+  }, [pathname]);
 
   // If the page is measured again while a footer link has focus (images loading, the
   // contact form changing height), the end moves: follow it
   useEffect(() => {
     if (!reveal) return;
     const followEnd = () => {
-      if (wrapper.current?.contains(document.activeElement)) scrollToEnd();
+      if (following.current && wrapper.current?.contains(document.activeElement)) scrollToEnd();
     };
     ScrollTrigger.addEventListener("refresh", followEnd);
     return () => ScrollTrigger.removeEventListener("refresh", followEnd);
