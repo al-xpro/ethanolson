@@ -44,6 +44,11 @@ the home page loads a third of what it did.
 - PageSpeed Insights scored the home page about 70 on mobile: machines without a GPU ran the
   3D scene in software, and the check meant to skip it blocked the page for 1.5 s. It now
   reads the renderer's name, in a worker, once the page has loaded.
+- Section headings sometimes showed twice on a refresh: in place before the page's
+  JavaScript ran, then again as they entered. They now stay hidden until their entrance
+  starts (with reduced motion, or without JavaScript, they show at once).
+- A footer link clicked at the end of a page opened the next page at its end. The footer now
+  follows the end of the page only for keyboard focus, and only on the page it's on.
 
 ### Removed
 

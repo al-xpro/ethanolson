@@ -67,6 +67,46 @@ test("the footer links to the legal pages", async ({ page }) => {
   await expect(page).toHaveURL(/\/terms$/);
 });
 
+test("a footer link opens the next page at its top", async ({ page }) => {
+  await page.goto("/services");
+  // Down to the end with the wheel, like a visitor, so the footer shows
+  await expect(async () => {
+    await page.mouse.wheel(0, 3000);
+    const atEnd = await page.evaluate(
+      () => window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
+    );
+    expect(atEnd).toBe(true);
+  }).toPass();
+
+  // A click focuses the link, and the footer stays mounted on the next page
+  await page.getByRole("contentinfo").getByRole("link", { name: "About" }).click();
+  await expect(page).toHaveURL(/\/about$/);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+
+  // The new page is measured again just after it opens: it has to stay at the top
+  await page.waitForTimeout(1000);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+});
+
+test("a page heading waits for its entrance instead of showing twice", async ({ page }) => {
+  // Hold the JavaScript back, as on a slow first visit
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route(/\/_next\/static\/chunks\/.+\.js$/, async (route) => {
+    await held;
+    await route.continue();
+  });
+
+  await page.goto("/about", { waitUntil: "commit" });
+  // Server-rendered, but not shown yet (a role query would skip a hidden heading)
+  const heading = page.locator("h1");
+  await expect(heading).toBeAttached();
+  await expect(heading).toBeHidden();
+
+  release();
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+});
+
 test("focusing a testimonial link brings its card to the front", async ({ page }) => {
   await page.goto("/");
   await scenesReady(page);
