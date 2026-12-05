@@ -51,11 +51,16 @@ const AnimatedHeaderSection = ({
         },
         "<+0.2"
       );
+      // The block starts hidden in CSS (intro-hidden): otherwise the server-rendered heading
+      // shows in place until the page's JavaScript runs, then drops away and enters again.
+      // The tweens above have just set where everything starts (the text lines too), so it
+      // can show now.
+      gsap.set(contextRef.current, { visibility: "visible" });
     });
   }, []);
 
   return (
-    <div ref={contextRef} {...attrs} className="relative z-10 h-full pointer-events-none">
+    <div ref={contextRef} {...attrs} className="intro-hidden relative z-10 h-full pointer-events-none">
       <div style={{ clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)" }}>
         <div
           ref={headerRef}

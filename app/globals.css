@@ -47,8 +47,8 @@ body {
   }
 }
 
-/* Hidden until its entrance animation reveals it (GSAP's autoAlpha), so the server-rendered
-   end state never flashes first. With reduced motion, or without JavaScript (see the
+/* Hidden until its entrance animation reveals it (GSAP sets visibility once the starting
+   state is in place), so the server-rendered end state never flashes first. With reduced motion, or without JavaScript (see the
    layout's noscript), it simply shows. */
 @media (prefers-reduced-motion: no-preference) {
   .intro-hidden {

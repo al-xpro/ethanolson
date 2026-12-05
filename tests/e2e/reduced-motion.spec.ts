@@ -2,6 +2,13 @@ import { expect, test } from "@playwright/test";
 
 test.use({ reducedMotion: "reduce" });
 
+test("with reduced motion, a page heading shows without waiting for the JavaScript", async ({ page }) => {
+  // Nothing animates in, so nothing is hidden until the scripts arrive (they never do here)
+  await page.route(/\/_next\/static\/chunks\/.+\.js$/, (route) => route.abort());
+  await page.goto("/about");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+});
+
 test("with reduced motion, the services stack vertically", async ({ page }) => {
   await page.goto("/");
 
