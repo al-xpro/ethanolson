@@ -9,6 +9,13 @@ export const introText = {
   bottom: "Into Reality",
 };
 
+export const navLabels = { open: "Open menu", close: "Close menu" };
+
+export const footerLabels = { vat: "VAT" };
+
+// Read out after a link that opens a new tab
+export const newTabNote = "(opens in a new tab)";
+
 export const testimonialLabels = { link: "See the project →" };
 
 export const workLabels = {
@@ -22,6 +29,8 @@ export const workLabels = {
   results: "Results",
   next: "Next project",
   templates: "Templates",
+  // Reads out the row of numbered dots in a "from many steps to a few" feature
+  stepsBefore: (steps: number) => `${steps} steps before`,
 };
 
 export const serviceLabels = {
@@ -35,6 +44,8 @@ export const serviceLabels = {
 export const legalLabels = { updated: "Last updated", onThisPage: "On this page" };
 
 export const contactLabels = {
+  // Read out as someone enters each half of the form (not shown)
+  groups: { person: "Your details", project: "Your project" },
   email: "E-mail",
   replies: "Replies",
   social: "Social media",

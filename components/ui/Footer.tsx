@@ -7,7 +7,9 @@ import { useLenis } from "lenis/react";
 import { site } from "@/content/site";
 import { SocialLinks, activeSocials } from "@/components/ui/SocialLinks";
 import { AgentView } from "@/components/ui/AgentView";
-import { gsap, useGSAP, MOTION_OK, ScrollTrigger, SplitText } from "@/lib/gsap";
+import { NewTabNote } from "@/components/ui/NewTabNote";
+import { footerLabels } from "@/content/ui";
+import { gsap, useGSAP, MOTION_OK, ScrollTrigger, splitText } from "@/lib/gsap";
 
 const columnTitle = "text-xs xl:text-[0.8vw] tracking-[0.3rem] uppercase text-white/50";
 const footerLink =
@@ -87,7 +89,7 @@ export default function Footer() {
         // The content rises slower than the page, so it feels like it's underneath
         gsap.fromTo(".footer-content", { yPercent: -35 }, { yPercent: 0, ease: "none", scrollTrigger: scroll });
 
-        const split = SplitText.create(".footer-wordmark", { type: "chars", mask: "chars", aria: "none" }) // decorative, already hidden;
+        const split = splitText(".footer-wordmark", { type: "chars", mask: "chars" }); // decorative, already hidden
         gsap.from(split.chars, {
           yPercent: 110,
           stagger: 0.04,
@@ -150,18 +152,18 @@ export default function Footer() {
 
           <div>
             {/* Never smaller than at 320px, so it can't break on narrower screens */}
-            <p
+            <figure
               aria-hidden
               className="footer-wordmark text-center uppercase leading-[0.8] whitespace-nowrap text-[max(13.5vw,2.7rem)] xl:text-[15.5vw] tracking-tight"
             >
               {site.name}
-            </p>
+            </figure>
             <div className="mt-6 xl:mt-[1.5vw] flex flex-col lg:flex-row gap-2 items-center justify-between border-t border-white/20 pt-4 xl:pt-[1vw] text-xs sm:text-sm xl:text-[0.9vw] text-white/60">
               <p suppressHydrationWarning className="text-center text-balance">
                 © {new Date().getFullYear()} {site.name}. A concept project: {site.name} is a
                 fictional designer.
               </p>
-              <p>
+              <p className="text-center text-balance">
                 Designed and developed by{" "}
                 <a
                   href={site.creator.url}
@@ -170,7 +172,14 @@ export default function Footer() {
                   className="text-white underline underline-offset-4 hover:text-white/70"
                 >
                   {site.creator.brand}
-                </a>
+                  <NewTabNote />
+                </a>{" "}
+                ·{" "}
+                {/* The studio's, not the persona's. Lining figures: the font's own zeros look
+                    like the letter o. */}
+                <span className="whitespace-nowrap lining-nums">
+                  {footerLabels.vat} {site.creator.vat}
+                </span>
               </p>
               <AgentView className="cursor-pointer text-left text-white underline underline-offset-4 hover:text-white/70" />
             </div>

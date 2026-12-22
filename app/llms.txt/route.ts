@@ -1,5 +1,5 @@
 import type { NextRequest } from "next/server";
-import { llmsIndex, pageMarkdown } from "@/lib/llms";
+import { llmsIndex, notFoundMarkdown, pageMarkdown } from "@/lib/llms";
 
 const text = { "Content-Type": "text/plain; charset=utf-8" };
 
@@ -11,6 +11,5 @@ export async function GET(request: NextRequest) {
 
   const path = page === "/home" ? "/" : `/${page.replace(/^\/+|\/+$/g, "")}`;
   const markdown = await pageMarkdown(path);
-  if (!markdown) return new Response(`No page at ${path}. The index is at /llms.txt.\n`, { status: 404, headers: text });
-  return new Response(markdown, { headers: text });
+  return new Response(markdown ?? notFoundMarkdown(), { status: markdown ? 200 : 404, headers: text });
 }

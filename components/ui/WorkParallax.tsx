@@ -140,7 +140,7 @@ const Column = ({ tiles, index }: { tiles: Tile[]; index: number }) => {
   return (
     <div
       data-column={index}
-      className="work-column relative -top-[45%] flex h-full min-h-[500px] w-full flex-col gap-[2vw] first:top-[-45%] [&:nth-child(2)]:top-[-95%] [&:nth-child(3)]:top-[-45%] [&:nth-child(4)]:top-[-75%]"
+      className="work-column relative -top-[45%] flex h-full min-h-[500px] w-full flex-col gap-[2vw]"
     >
       {tiles.map(({ work, screen, tabStop }, tileIndex) => (
         <Link
@@ -150,20 +150,16 @@ const Column = ({ tiles, index }: { tiles: Tile[]; index: number }) => {
           // Repeated tiles stay clickable but out of the tab order and the accessibility tree
           tabIndex={tabStop ? undefined : -1}
           aria-hidden={tabStop ? undefined : true}
-          className="group relative block w-full h-full overflow-hidden rounded-xl xl:rounded-[1.5vw]"
+          className="work-tile"
         >
           <CmsImage
             media={screen}
             alt=""
             sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-            className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
           />
-          {/* Hover: a black backdrop with the project's name and an arrow in the center */}
-          <span className="absolute inset-0 flex items-center justify-center gap-3 bg-black/75 px-4 text-center text-white opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">
-            <span className="text-lg xl:text-[1.5vw] uppercase leading-none">{work.title}</span>
-            <span aria-hidden className="text-lg xl:text-[1.5vw] transition-[translate] duration-500 group-hover:translate-x-1">
-              →
-            </span>
+          <span className="work-tile-name">
+            <span>{work.title}</span>
+            <span aria-hidden>→</span>
           </span>
         </Link>
       ))}

@@ -35,7 +35,8 @@ test("a project opens from the works list, and links back", async ({ page }) => 
   await page.goto("/works");
   await page.getByRole("link", { name: /Mirelle Health/ }).click();
   await expect(page).toHaveURL(/\/works\/mirelle-health$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Mirelle Health");
+  // The name, not the text: the letters are split for the animation, next to a copy that's read
+  await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("Mirelle Health");
 
   await page.getByRole("link", { name: /All works/ }).click();
   await expect(page).toHaveURL(/\/works$/);
@@ -65,6 +66,11 @@ test("the footer links to the legal pages", async ({ page }) => {
   await terms.focus();
   await terms.click();
   await expect(page).toHaveURL(/\/terms$/);
+});
+
+test("the footer shows the studio's VAT number", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("contentinfo")).toContainText("AlxPro (opens in a new tab) · VAT IT03164000303");
 });
 
 test("a footer link opens the next page at its top", async ({ page }) => {
@@ -126,6 +132,9 @@ test("the footer links to the page as agents read it", async ({ page, request })
   await page.goto("/works/quarrow");
   const link = page.getByRole("link", { name: "View as an agent" });
   await expect(link).toHaveAttribute("href", "/llms.txt?page=%2Fworks%2Fquarrow");
+
+  // It opens a new tab, and says so
+  await expect(link).toHaveAccessibleName("View as an agent (opens in a new tab)");
 
   const markdown = await request.get("/llms.txt?page=/works/quarrow");
   expect(await markdown.text()).toContain("# Quarrow");

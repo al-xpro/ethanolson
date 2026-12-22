@@ -1,5 +1,6 @@
 import type { Feature } from "@/lib/cms/model";
 import { editable } from "@/lib/cms/editable";
+import { workLabels } from "@/content/ui";
 
 // Classes used by the page's animations: .feature-item (rises in), .feature-strike (line
 // draws across), .feature-dot (shrinks away)
@@ -34,7 +35,8 @@ export function WorkFeature({ feature }: { feature: Feature }) {
 
       {feature.component === "feature_collapse" && (
         <div className="flex flex-col gap-8 xl:gap-[2vw]">
-          <div className="flex flex-wrap gap-2 xl:gap-[0.6vw]" aria-label={`${feature.from} steps before`}>
+          {/* One picture for assistive tech, not a row of loose numbers */}
+          <div role="img" aria-label={workLabels.stepsBefore(feature.from)} className="flex flex-wrap gap-2 xl:gap-[0.6vw]">
             {Array.from({ length: feature.from }, (_, index) => (
               <span
                 key={index}
@@ -62,7 +64,7 @@ export function WorkFeature({ feature }: { feature: Feature }) {
           {feature.swatches.map((swatch, index) => (
             <li key={index} {...editable(swatch)} className="feature-item flex flex-col gap-3">
               <span
-                className="aspect-square rounded-full border border-white/20 shadow-[inset_0_-12px_24px_rgb(0_0_0/0.45),inset_0_10px_20px_rgb(255_255_255/0.15)]"
+                className="forced-color-adjust-none aspect-square rounded-full border border-white/20 shadow-[inset_0_-12px_24px_rgb(0_0_0/0.45),inset_0_10px_20px_rgb(255_255_255/0.15)]"
                 style={{ background: swatch.tone }}
               />
               <span className="text-center text-sm xl:text-[1vw] text-white/70">{swatch.name}</span>

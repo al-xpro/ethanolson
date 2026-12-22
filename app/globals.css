@@ -31,10 +31,37 @@ body {
   }
 }
 
-/* Outlined display type, used for the large scrolling words */
+/* Read out by assistive tech, but not shown. Tailwind's sr-only hides with clip-path, which
+   accessibility checkers (IBM's) take for hidden from everyone; clip isn't. */
+@utility visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* Outlined display type, used for the large scrolling words. Only the fill is transparent: the
+   text keeps the outline's color, so its contrast can be measured */
 .text-outline {
-  color: transparent;
-  -webkit-text-stroke: 1px rgb(255 255 255 / 0.55);
+  color: rgb(255 255 255 / 0.55);
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px currentColor;
+}
+
+/* The pieces of split text (lib/gsap.ts), and their masks */
+.split-line,
+.split-line-mask {
+  position: relative;
+  display: block;
+}
+
+.split-piece,
+.split-piece-mask {
+  position: relative;
+  display: inline-block;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -44,6 +71,39 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Forced colors (Windows high contrast) drops background colors and shadows, so whatever is
+   drawn or marked with them alone needs a system color, a border or an underline */
+@media (forced-colors: active) {
+  .menu-button {
+    border: 2px solid ButtonText;
+
+    > span {
+      background: ButtonText;
+    }
+
+    /* Inside the circle that clips it */
+    &:focus-visible {
+      outline: 3px solid Highlight;
+      outline-offset: -8px;
+    }
+  }
+
+  .minimap-tick {
+    background: ButtonText;
+  }
+
+  a[aria-current] {
+    text-decoration: underline;
+  }
+
+  [aria-selected="true"] > button,
+  [aria-pressed="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
   }
 }
 
@@ -92,6 +152,49 @@ main {
 .parallax-shade--bottom {
   bottom: 0;
   background: linear-gradient(to top, #111 0%, rgb(17 17 17 / 0.7) 40%, rgb(17 17 17 / 0));
+}
+
+/* The gallery's tiles. There are twelve on the home page, so their styles are here once
+   instead of in the markup twelve times. */
+.work-tile {
+  @apply relative block h-full w-full overflow-hidden rounded-xl xl:rounded-[1.5vw];
+
+  img {
+    @apply h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)];
+  }
+}
+
+/* Hover: a black backdrop with the project's name and an arrow in the center */
+.work-tile-name {
+  @apply absolute inset-0 flex items-center justify-center gap-3 bg-black/75 px-4 text-center text-lg leading-none text-white opacity-0 transition-opacity duration-500 xl:text-[1.5vw];
+
+  :first-child {
+    @apply uppercase;
+  }
+
+  :last-child {
+    @apply leading-normal transition-[translate] duration-500;
+  }
+}
+
+.work-tile:focus-visible .work-tile-name {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .work-tile:hover {
+    img {
+      scale: 1.05;
+    }
+
+    .work-tile-name {
+      opacity: 1;
+    }
+
+    .work-tile-name :last-child {
+      translate: 0.25rem;
+    }
+  }
 }
 
 /* No visible scrollbars: the page and its panels still scroll with the wheel, touch and keys */

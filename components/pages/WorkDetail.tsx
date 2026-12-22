@@ -7,7 +7,7 @@ import { WorkFeature } from "@/components/ui/WorkFeature";
 import { WorkGallery } from "@/components/ui/WorkGallery";
 import type { WorkEntry } from "@/lib/cms/types";
 import { workLabels } from "@/content/ui";
-import { gsap, useGSAP, MOTION_OK, SplitText } from "@/lib/gsap";
+import { gsap, useGSAP, MOTION_OK, splitHeading, splitText } from "@/lib/gsap";
 
 const label =
   "text-xs xl:text-[0.8vw] tracking-[0.3rem] uppercase text-white/50";
@@ -27,10 +27,7 @@ export function WorkDetail({ work, next }: { work: WorkEntry; next: WorkEntry })
 
       mm.add(MOTION_OK, () => {
         // Title: letters rise from a mask on load
-        const title = SplitText.create(".work-heading", {
-          type: "chars,words",
-          mask: "words",
-        });
+        const title = splitHeading(container.current!.querySelector(".work-heading")!);
         gsap
           .timeline({ delay: 0.15 })
           .from(title.chars, {
@@ -68,7 +65,7 @@ export function WorkDetail({ work, next }: { work: WorkEntry; next: WorkEntry })
         );
 
         // Challenge: each word lights up as it's read
-        const words = SplitText.create(".work-challenge", { type: "words", aria: "none" }) // a <p> can't carry an aria-label;
+        const words = splitText(".work-challenge", { type: "words" });
         gsap.fromTo(
           words.words,
           { opacity: 0.15 },

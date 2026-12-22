@@ -30,8 +30,9 @@ export function CmsImage({
       width={media.width || 1600}
       height={media.height || 1000}
       alt={alt ?? media.alt}
-      placeholder={media.blurDataURL ? "blur" : "empty"}
-      blurDataURL={media.blurDataURL}
+      // The preview itself, stretched over the image's box: scaling 16px up already blurs it.
+      // Next.js's "blur" would wrap each one in 700 characters of SVG filter, in the page
+      placeholder={(media.blurDataURL as `data:image/${string}` | undefined) ?? "empty"}
       loader={remote && !svg ? storyblokLoader : undefined}
       // Vector art is sent as it is
       unoptimized={svg}

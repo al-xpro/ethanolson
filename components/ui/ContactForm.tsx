@@ -16,7 +16,7 @@ import {
 
 // Only the bottom line reacts: it brightens on hover and turns solid on focus
 const fieldClass =
-  "w-full bg-transparent border-b border-white/30 py-3 text-lg xl:text-[1.3vw] text-white placeholder:text-white/40 outline-none transition-[border-color,box-shadow] duration-300 hover:border-white/70 focus:border-white focus:shadow-[0_1px_0_0_#fff] aria-[invalid=true]:border-[#ff8a80] aria-[invalid=true]:focus:shadow-[0_1px_0_0_#ff8a80]";
+  "w-full bg-transparent border-b border-white/30 py-3 text-lg xl:text-[1.3vw] text-white placeholder:text-white/40 focus:outline-hidden transition-[border-color,box-shadow] duration-300 hover:border-white/70 focus:border-white focus:shadow-[0_1px_0_0_#fff] aria-[invalid=true]:border-[#ff8a80] aria-[invalid=true]:focus:shadow-[0_1px_0_0_#ff8a80]";
 const labelClass = "text-xs xl:text-[0.8vw] tracking-[0.3rem] uppercase text-white/70";
 
 const FIELDS: ContactField[] = ["name", "email", "budget", "message", "call"];
@@ -217,67 +217,74 @@ function Form() {
       noValidate
       className="group relative flex flex-col gap-8 xl:gap-[1.5vw] normal-case leading-normal"
     >
-      <div className="grid gap-8 xl:gap-[1.5vw] md:grid-cols-2">
-        <div>
-          <label htmlFor="name" className={labelClass}>
-            Name
-          </label>
-          <input {...fieldProps("name")} autoComplete="name" />
-          {error("name")}
-        </div>
+      {/* A <fieldset> can't shrink below its content unless it's told to (min-w-0) */}
+      <fieldset className="min-w-0">
+        <legend className="visually-hidden">{contactLabels.groups.person}</legend>
+        <div className="grid gap-8 xl:gap-[1.5vw] md:grid-cols-2">
+          <div>
+            <label htmlFor="name" className={labelClass}>
+              Name
+            </label>
+            <input {...fieldProps("name")} autoComplete="name" />
+            {error("name")}
+          </div>
 
-        <div>
-          <label htmlFor="email" className={labelClass}>
-            E-mail
-          </label>
-          <input {...fieldProps("email")} type="email" autoComplete="email" />
-          {error("email")}
+          <div>
+            <label htmlFor="email" className={labelClass}>
+              E-mail
+            </label>
+            <input {...fieldProps("email")} type="email" autoComplete="email" />
+            {error("email")}
+          </div>
         </div>
-      </div>
+      </fieldset>
 
-      <div>
-        <label htmlFor="budget" className={labelClass}>
-          Budget
-        </label>
-        <select
-          {...fieldProps("budget")}
-          defaultValue={values.budget ?? ""}
-          className={`${fieldClass} [&>option]:bg-black`}
-        >
-          <option value="" disabled>
-            Choose a range
-          </option>
-          {BUDGETS.map((budget) => (
-            <option key={budget} value={budget}>
-              {budget}
+      <fieldset className="flex min-w-0 flex-col gap-8 xl:gap-[1.5vw]">
+        <legend className="visually-hidden">{contactLabels.groups.project}</legend>
+        <div>
+          <label htmlFor="budget" className={labelClass}>
+            Budget
+          </label>
+          <select
+            {...fieldProps("budget")}
+            defaultValue={values.budget ?? ""}
+            className={`${fieldClass} [&>option]:bg-black`}
+          >
+            <option value="" disabled>
+              Choose a range
             </option>
-          ))}
-        </select>
-        {error("budget")}
-      </div>
+            {BUDGETS.map((budget) => (
+              <option key={budget} value={budget}>
+                {budget}
+              </option>
+            ))}
+          </select>
+          {error("budget")}
+        </div>
 
-      <CallPicker
-        name="call"
-        defaultValue={values.call}
-        error={errorFor("call")}
-        labelClass={labelClass}
-        fieldClass={fieldClass}
-        onChange={revalidate}
-      />
+        <CallPicker
+          name="call"
+          defaultValue={values.call}
+          error={errorFor("call")}
+          labelClass={labelClass}
+          fieldClass={fieldClass}
+          onChange={revalidate}
+        />
 
-      <div>
-        <label htmlFor="message" className={labelClass}>
-          Message
-        </label>
-        <textarea {...fieldProps("message")} rows={5} className={`${fieldClass} resize-none`} />
-        {error("message")}
-      </div>
+        <div>
+          <label id="message-label" htmlFor="message" className={labelClass}>
+            Message
+          </label>
+          <textarea {...fieldProps("message")} aria-labelledby="message-label" rows={5} className={`${fieldClass} resize-none`} />
+          {error("message")}
+        </div>
 
-      {/* Honeypot: invisible to people and screen readers, tempting to bots */}
-      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-        <label htmlFor={HONEYPOT_FIELD}>Leave this field empty</label>
-        <input id={HONEYPOT_FIELD} name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" />
-      </div>
+        {/* Honeypot: invisible to people and screen readers, tempting to bots */}
+        <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+          <label htmlFor={HONEYPOT_FIELD}>Leave this field empty</label>
+          <input id={HONEYPOT_FIELD} name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" />
+        </div>
+      </fieldset>
 
       <p className="text-sm xl:text-[0.9vw] text-white/60">
         {contactLabels.privacy.text}{" "}

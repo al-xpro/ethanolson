@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useLenis } from "lenis/react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { site } from "@/content/site";
+import { navLabels } from "@/content/ui";
 import { SocialLinks, activeSocials } from "@/components/ui/SocialLinks";
 import { usePrefersReducedMotion } from "@/lib/useMediaQuery";
 
@@ -26,7 +27,9 @@ const Navbar = ({ ctaLabel }: { ctaLabel: string }) => {
 
   const [isOpen, setIsOpen] = useState(false);
   const [scrolledDown, setScrolledDown] = useState(false);
-  const showHeader = isOpen || !scrolledDown;
+  // Keyboard focus on the header's own controls keeps it on screen, whatever the scroll does
+  const [focused, setFocused] = useState(false);
+  const showHeader = isOpen || focused || !scrolledDown;
 
   useGSAP(() => {
     gsap.set(navRef.current, { xPercent: 100 });
@@ -318,7 +321,11 @@ const Navbar = ({ ctaLabel }: { ctaLabel: string }) => {
         </div>
       </nav>
 
-      <div className="fixed z-200 top-4 xl:top-[0.5vw] inset-x-0 pointer-events-none min-w-[320px]">
+      <div
+        onFocus={(event) => setFocused(event.target.matches(":focus-visible"))}
+        onBlur={() => setFocused(false)}
+        className="fixed z-200 top-4 xl:top-[0.5vw] inset-x-0 pointer-events-none min-w-[320px]"
+      >
         <div className="mx-auto w-full px-6 xl:px-[2.5vw] flex items-center justify-end gap-4">
           <div className="flex items-center gap-3 xl:gap-[1vw]">
             <Link
@@ -335,11 +342,10 @@ const Navbar = ({ ctaLabel }: { ctaLabel: string }) => {
             <button
               ref={burgerRef}
               type="button"
-              aria-label={isOpen ? "Close menu" : "Open menu"}
               aria-expanded={isOpen}
               aria-controls="site-menu"
               className="
-                pointer-events-auto
+                menu-button pointer-events-auto
                 flex flex-col items-center justify-center
                 gap-[6px] xl:gap-[max(8px,round(0.45vw,1px))]
                 bg-white rounded-full cursor-pointer
@@ -354,6 +360,7 @@ const Navbar = ({ ctaLabel }: { ctaLabel: string }) => {
                   : { clipPath: "circle(0% at 50% 50%)" }
               }
             >
+              <span className="visually-hidden">{isOpen ? navLabels.close : navLabels.open}</span>
               {/* Whole-pixel heights and gap: fractional sizes render the lines unevenly */}
               <span
                 ref={topLineRef}

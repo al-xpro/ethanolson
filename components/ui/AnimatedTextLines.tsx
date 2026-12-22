@@ -24,14 +24,17 @@ export const AnimatedTextLines = ({ text, className }: { text: string; className
   });
 
   return (
-    <div ref={containerRef} className={className}>
+    <div
+      ref={containerRef}
+      className={`leading-relaxed tracking-wide text-left text-pretty sm:text-xl md:text-3xl xl:text-[2vw] ${className}`}
+    >
       {lines.map((line, index) => (
         <span
           key={index}
           ref={(el) => {
             lineRefs.current[index] = el;
           }}
-          className="block leading-relaxed tracking-wide text-left text-pretty text-md sm:text-xl md:text-3xl xl:text-[2vw]"
+          className="block"
         >
           {line}
         </span>

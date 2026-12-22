@@ -51,13 +51,14 @@ export function NotFoundView() {
       <p className="text-xs md:text-sm xl:text-[1vw] font-light tracking-[0.5rem] uppercase">
         {notFoundPage.subTitle}
       </p>
-      <p aria-hidden className="flex text-[max(34vw,6.8rem)] sm:text-[26vw] leading-[0.8]">
+      {/* Decorative: the heading below says what happened */}
+      <figure aria-hidden className="flex text-[max(34vw,6.8rem)] sm:text-[26vw] leading-[0.8]">
         {["4", "0", "4"].map((digit, index) => (
           <span key={index} className={`digit intro-hidden inline-block ${index === 1 ? "text-outline" : ""}`}>
             {digit}
           </span>
         ))}
-      </p>
+      </figure>
       <h1 className="text-4xl sm:text-6xl xl:text-[4vw] uppercase leading-none">{notFoundPage.title}</h1>
       <p className="max-w-md xl:max-w-[30vw] text-lg xl:text-[1.3vw] text-white/70">{notFoundPage.text}</p>
       <div className="flex flex-wrap justify-center gap-4">

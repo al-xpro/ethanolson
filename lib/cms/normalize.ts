@@ -1,5 +1,6 @@
 import "server-only";
 import type { z } from "zod";
+import { stripWebpMetadata } from "./blur.ts";
 import { components, fields, unwrap, type ComponentDef, type Media, type Video } from "./fields.ts";
 
 // Storyblok sends numbers as strings, lists as text, assets as objects and nested blocks as
@@ -9,8 +10,8 @@ import { components, fields, unwrap, type ComponentDef, type Media, type Video }
 
 export type NormalizeContext = { workSlug: (uuid: string) => Promise<string | undefined> };
 
-const darkBlur =
-  "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2010%2010'%3E%3Crect%20width%3D'10'%20height%3D'10'%20fill%3D'%23161616'%2F%3E%3C%2Fsvg%3E";
+// One #161616 pixel
+const darkBlur = "data:image/gif;base64,R0lGODlhAQABAIAAABYWFgAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==";
 
 type Asset = { filename?: string | null; alt?: string | null };
 
@@ -35,12 +36,13 @@ function blurPreview(src: string) {
   if (!blurs.has(src)) {
     blurs.set(
       src,
-      // Storyblok's image service returns a 16px version to stand in while the image loads
-      fetch(`${src}/m/16x0/filters:quality(40)`, { cache: "force-cache" })
+      // Storyblok's image service returns a 16px version to stand in while the image loads. It's
+      // inlined in the page once per image, so it's a WebP: about 100 bytes, a JPEG is 600
+      fetch(`${src}/m/16x0/filters:format(webp):quality(40)`, { cache: "force-cache" })
         .then(async (response) => {
           if (!response.ok) return undefined;
-          const type = response.headers.get("content-type") ?? "image/jpeg";
-          return `data:${type};base64,${Buffer.from(await response.arrayBuffer()).toString("base64")}`;
+          const type = response.headers.get("content-type") ?? "image/webp";
+          return `data:${type};base64,${stripWebpMetadata(Buffer.from(await response.arrayBuffer())).toString("base64")}`;
         })
         .catch(() => undefined)
     );

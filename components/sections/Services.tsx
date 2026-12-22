@@ -72,14 +72,7 @@ const Services = ({ content }: { content: Home["services"] }) => {
             <div
               key={index}
               {...editable(service)}
-              className="
-                w-screen h-full motion-reduce:h-screen flex-shrink-0
-                flex flex-col lg:flex-row
-                items-center justify-center
-                gap-4 sm:gap-8 lg:gap-20 xl:gap-[2.5vw]
-                p-3 sm:p-6 md:p-12 lg:p-20 xl:p-[7.5vw]
-                border-r border-white/5 min-w-[320px] min-h-[300px]
-              "
+              className="w-screen h-full motion-reduce:h-screen flex-shrink-0 flex flex-col lg:flex-row items-center justify-center gap-4 sm:gap-8 lg:gap-20 xl:gap-[2.5vw] p-3 sm:p-6 md:p-12 lg:p-20 xl:p-[7.5vw] border-r border-white/5 min-w-[320px] min-h-[300px]"
             >
               {/* 1. VISUAL (Image) */}
               <div className="relative w-full lg:w-1/2 h-[50vh] lg:h-full rounded-3xl overflow-hidden border border-white/10 shadow-2xl">

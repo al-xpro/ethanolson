@@ -8,7 +8,7 @@ import { PillLink } from "@/components/ui/PillLink";
 import { SectionMinimap } from "@/components/ui/SectionMinimap";
 import { ServiceSchema } from "@/components/ui/ServiceSchema";
 import { useSmoothAnchor } from "@/lib/useSmoothAnchor";
-import { gsap, useGSAP, MOTION_OK, ScrollTrigger, SplitText } from "@/lib/gsap";
+import { gsap, useGSAP, MOTION_OK, ScrollTrigger, splitHeading } from "@/lib/gsap";
 
 const label = "text-xs xl:text-[0.8vw] tracking-[0.3rem] uppercase text-white/50";
 const number = (index: number) => String(index + 1).padStart(2, "0");
@@ -53,10 +53,7 @@ export function ServicesDetails({ content }: { content: ServicesPage }) {
         );
 
         gsap.utils.toArray<HTMLElement>(".service-step").forEach((step) => {
-          const title = SplitText.create(step.querySelector(".service-title"), {
-            type: "chars,words",
-            mask: "words",
-          });
+          const title = splitHeading(step.querySelector(".service-title")!);
           const enter = { trigger: step, start: "top 70%" };
 
           gsap.from(title.chars, { yPercent: 100, stagger: 0.015, duration: 0.8, ease: "power4.out", scrollTrigger: enter });
@@ -107,7 +104,7 @@ export function ServicesDetails({ content }: { content: ServicesPage }) {
 
       <div className="grid lg:grid-cols-[minmax(240px,0.75fr)_2.25fr] lg:gap-[4vw]">
         {/* Sticky four-step timeline (large screens) */}
-        <aside className="hidden lg:block">
+        <div className="hidden lg:block">
           <nav aria-label={serviceLabels.timeline} className="sticky top-[22vh]">
             <div className="relative pl-10 xl:pl-[2.6vw]">
               <span aria-hidden className="absolute left-[11px] xl:left-[0.75vw] top-2 bottom-2 w-px bg-white/15" />
@@ -156,7 +153,7 @@ export function ServicesDetails({ content }: { content: ServicesPage }) {
               </ol>
             </div>
           </nav>
-        </aside>
+        </div>
 
         <div ref={body} className="services-body flex min-w-0 flex-col">
           {services.map((service, index) => (
@@ -232,7 +229,7 @@ export function ServicesDetails({ content }: { content: ServicesPage }) {
       </div>
 
       <div className="flex flex-col items-center gap-6 py-24 xl:py-[6vw] text-center">
-        <p className="text-3xl sm:text-5xl xl:text-[3.5vw] uppercase text-balance leading-none">{content.ctaTitle}</p>
+        <h2 className="text-3xl sm:text-5xl xl:text-[3.5vw] uppercase text-balance leading-none">{content.ctaTitle}</h2>
         <PillLink href="/contact">{content.ctaLabel}</PillLink>
       </div>
     </div>

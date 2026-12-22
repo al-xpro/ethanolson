@@ -5,7 +5,7 @@ import Link from "next/link";
 import { CmsImage } from "@/components/cms/CmsImage";
 import type { WorkEntry } from "@/lib/cms/types";
 import { editable } from "@/lib/cms/editable";
-import { gsap, useGSAP, MOTION_OK, SplitText } from "@/lib/gsap";
+import { gsap, useGSAP, MOTION_OK, splitText } from "@/lib/gsap";
 
 export function WorksList({ works }: { works: WorkEntry[] }) {
   const container = useRef<HTMLDivElement>(null);
@@ -29,12 +29,8 @@ export function WorksList({ works }: { works: WorkEntry[] }) {
 
       gsap.matchMedia().add(MOTION_OK, () => {
         gsap.utils.toArray<HTMLElement>(".work-row").forEach((row) => {
-          // aria "none": the split title is hidden from assistive tech, which reads its copy
-          const split = SplitText.create(row.querySelector(".work-title"), {
-            type: "chars",
-            mask: "chars",
-            aria: "none",
-          });
+          // The split title is hidden from assistive tech, which reads its copy (see below)
+          const split = splitText(row.querySelector(".work-title"), { type: "chars", mask: "chars" });
           gsap
             .timeline({ scrollTrigger: { trigger: row, start: "top 88%" } })
             .from(row.querySelector(".work-rule"), {
@@ -94,7 +90,7 @@ export function WorksList({ works }: { works: WorkEntry[] }) {
               </span>
               {/* The visible title is split into letters for its animation, so assistive tech
                   reads this copy instead */}
-              <span className="sr-only">{work.title}</span>
+              <span className="visually-hidden">{work.title}</span>
               <span aria-hidden className="work-title text-4xl sm:text-6xl xl:text-[6vw] uppercase leading-[0.9] transition-[translate,color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-3 xl:group-hover:translate-x-[1.5vw] lg:[ul:hover_&]:text-white/35 lg:group-hover:text-white!">
                 {work.title}
               </span>

@@ -12,8 +12,8 @@ import sharp from "sharp";
 const roots = ["images", "videos", "works"];
 const imageTypes = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif", ".svg"]);
 const videoTypes = new Set([".mp4", ".webm"]);
-const darkBlur =
-  "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2010%2010'%3E%3Crect%20width%3D'10'%20height%3D'10'%20fill%3D'%23161616'%2F%3E%3C%2Fsvg%3E";
+// One #161616 pixel
+const darkBlur = "data:image/gif;base64,R0lGODlhAQABAIAAABYWFgAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==";
 
 function files(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -33,11 +33,11 @@ for (const root of roots) {
       entries[path] = { width: 0, height: 0, bytes };
     } else if (imageTypes.has(type)) {
       const { width = 0, height = 0 } = await sharp(file).metadata();
-      // A tiny JPEG stands in while the image loads; vector art gets a flat dark tile
+      // A tiny WebP stands in while the image loads; vector art gets a flat dark tile
       const blurDataURL =
         type === ".svg"
           ? darkBlur
-          : `data:image/jpeg;base64,${(await sharp(file).resize(16).jpeg({ quality: 50 }).toBuffer()).toString("base64")}`;
+          : `data:image/webp;base64,${(await sharp(file).resize(16).webp({ quality: 40 }).toBuffer()).toString("base64")}`;
       entries[path] = { width, height, bytes, blurDataURL };
     }
   }
