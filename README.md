@@ -32,7 +32,9 @@ copy are invented to show how a motion-rich, full-stack portfolio is made.
   focus on every control, forced colors (Windows high contrast), and every page checked with
   IBM's Equal Access engine in the tests
 - SEO: metadata, canonical URL, generated Open Graph image and icons, JSON-LD,
-  `robots.txt`, `sitemap.xml` and `llms.txt`
+  `robots.txt` and `sitemap.xml`
+- Readable by AI agents: `llms.txt` with when to use the site, and every page in Markdown for
+  requests with `Accept: text/markdown` (404s too)
 
 ## Tech stack
 

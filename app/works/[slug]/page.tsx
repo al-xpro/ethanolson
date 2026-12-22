@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { WorkPage } from "@/components/cms/pages/work";
 import { loadWorks } from "@/lib/cms/load";
-import { site } from "@/content/site";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { workSchema } from "@/lib/schema";
 import { TrackView } from "@/lib/analytics";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -38,23 +39,9 @@ export default async function WorkRoute({ params }: Props) {
   const work = works[index];
   const next = works[(index + 1) % works.length];
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "CreativeWork",
-    name: work.title,
-    description: work.summary,
-    genre: work.category,
-    dateCreated: String(work.year),
-    url: `${site.url}/works/${work.slug}`,
-    creator: { "@type": "Person", name: site.creator.name, url: site.creator.url },
-  };
-
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-      />
+      <JsonLd data={workSchema(work)} />
       <TrackView event="Work view" data={{ work: work.slug }} />
       <WorkPage work={work} next={next} />
     </>

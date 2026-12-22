@@ -44,9 +44,18 @@ const securityHeaders = [
 
 const draftCookie = { type: "cookie", key: "__prerender_bypass" } as const;
 
+// Agents ask for Markdown with this header; browsers never do
+const wantsMarkdown = { type: "header", key: "accept", value: ".*text/markdown.*" } as const;
+
 const nextConfig: NextConfig = {
   // Media uploaded in Storyblok (resized by Storyblok's own image service, see CmsImage)
-  images: { remotePatterns: [{ protocol: "https", hostname: "a.storyblok.com" }] },
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: "a.storyblok.com" }],
+    // Up to 1920: the photos aren't larger, and Next.js's defaults (2048 and 3840) would only
+    // scale them up. Fewer widths also keep every srcset in the page short.
+    deviceSizes: [640, 828, 1080, 1920],
+    imageSizes: [128, 256, 384],
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
@@ -58,6 +67,16 @@ const nextConfig: NextConfig = {
         { source: "/", destination: "/live", has: [draftCookie] },
         { source: "/:page(about|services|works|contact|privacy|terms)", destination: "/live/:page", has: [draftCookie] },
         { source: "/works/:slug([^/.]+)", destination: "/live/works/:slug", has: [draftCookie] },
+        // Any page asked for as Markdown, at its own address: its .md twin answers, or a
+        // Markdown 404. Decided in the routing, so the pages stay static. Next.js's and
+        // Vercel's own paths, the API and anything with a file extension are left alone; so is
+        // /md itself, because each of these rules also sees what the one before it returned.
+        { source: "/", destination: "/md", has: [wantsMarkdown] },
+        {
+          source: "/:path((?!_next/|_vercel/|api/|(?:live|md)(?:/|$))(?!.*opengraph-image)(?!.*\\.\\w+$).+)",
+          destination: "/md/:path",
+          has: [wantsMarkdown],
+        },
       ],
       // Markdown versions of the pages for agents (app/md, lib/llms.ts)
       afterFiles: [

@@ -154,6 +154,49 @@ main {
   background: linear-gradient(to top, #111 0%, rgb(17 17 17 / 0.7) 40%, rgb(17 17 17 / 0));
 }
 
+/* The gallery's tiles. There are twelve on the home page, so their styles are here once
+   instead of in the markup twelve times. */
+.work-tile {
+  @apply relative block h-full w-full overflow-hidden rounded-xl xl:rounded-[1.5vw];
+
+  img {
+    @apply h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)];
+  }
+}
+
+/* Hover: a black backdrop with the project's name and an arrow in the center */
+.work-tile-name {
+  @apply absolute inset-0 flex items-center justify-center gap-3 bg-black/75 px-4 text-center text-lg leading-none text-white opacity-0 transition-opacity duration-500 xl:text-[1.5vw];
+
+  :first-child {
+    @apply uppercase;
+  }
+
+  :last-child {
+    @apply leading-normal transition-[translate] duration-500;
+  }
+}
+
+.work-tile:focus-visible .work-tile-name {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .work-tile:hover {
+    img {
+      scale: 1.05;
+    }
+
+    .work-tile-name {
+      opacity: 1;
+    }
+
+    .work-tile-name :last-child {
+      translate: 0.25rem;
+    }
+  }
+}
+
 /* No visible scrollbars: the page and its panels still scroll with the wheel, touch and keys */
 * {
   scrollbar-width: none;
