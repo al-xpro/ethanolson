@@ -7,6 +7,7 @@ import { useLenis } from "lenis/react";
 import { site } from "@/content/site";
 import { SocialLinks, activeSocials } from "@/components/ui/SocialLinks";
 import { AgentView } from "@/components/ui/AgentView";
+import { footerLabels } from "@/content/ui";
 import { gsap, useGSAP, MOTION_OK, ScrollTrigger, SplitText } from "@/lib/gsap";
 
 const columnTitle = "text-xs xl:text-[0.8vw] tracking-[0.3rem] uppercase text-white/50";
@@ -161,7 +162,7 @@ export default function Footer() {
                 © {new Date().getFullYear()} {site.name}. A concept project: {site.name} is a
                 fictional designer.
               </p>
-              <p>
+              <p className="text-center text-balance">
                 Designed and developed by{" "}
                 <a
                   href={site.creator.url}
@@ -170,7 +171,13 @@ export default function Footer() {
                   className="text-white underline underline-offset-4 hover:text-white/70"
                 >
                   {site.creator.brand}
-                </a>
+                </a>{" "}
+                ·{" "}
+                {/* The studio's, not the persona's. Lining figures: the font's own zeros look
+                    like the letter o. */}
+                <span className="whitespace-nowrap lining-nums">
+                  {footerLabels.vat} {site.creator.vat}
+                </span>
               </p>
               <AgentView className="cursor-pointer text-left text-white underline underline-offset-4 hover:text-white/70" />
             </div>

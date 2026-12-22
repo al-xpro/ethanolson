@@ -67,6 +67,11 @@ test("the footer links to the legal pages", async ({ page }) => {
   await expect(page).toHaveURL(/\/terms$/);
 });
 
+test("the footer shows the studio's VAT number", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("contentinfo")).toContainText("AlxPro · VAT IT03164000303");
+});
+
 test("a footer link opens the next page at its top", async ({ page }) => {
   await page.goto("/services");
   // Down to the end with the wheel, like a visitor, so the footer shows

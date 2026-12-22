@@ -9,6 +9,8 @@ export const introText = {
   bottom: "Into Reality",
 };
 
+export const footerLabels = { vat: "VAT" };
+
 export const testimonialLabels = { link: "See the project →" };
 
 export const workLabels = {

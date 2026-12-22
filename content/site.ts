@@ -15,6 +15,7 @@ export const site = {
     name: "Alex Prostamo",
     brand: "AlxPro",
     url: "https://alxpro.com",
+    vat: "IT03164000303",
   },
   navigation: [
     { href: "/", label: "Home" },
