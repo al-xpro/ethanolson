@@ -31,6 +31,14 @@ repository. They are not for resale.
   reshaped (the uprights lean by about 12°, the figure is 15% taller and 15% shallower)
   and the material was replaced.
 
+`assets/og/figure.png`, on the home page's share image, is a render of the same modified model.
+
+## Font
+
+- `assets/fonts/Playfair-Regular.ttf`: [Playfair](https://github.com/googlefonts/Playfair) by
+  the Playfair Project Authors, under the SIL Open Font License 1.1 (`assets/fonts/OFL.txt`).
+
 ## Original work
 
-- `public/works/`: project covers and screens, made for this project.
+- `public/works/`: project covers and screens, made for this project (`assets/og/cover.jpg` is
+  one of them).

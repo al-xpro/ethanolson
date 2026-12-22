@@ -31,8 +31,8 @@ copy are invented to show how a motion-rich, full-stack portfolio is made.
 - Accessible navigation: real links and buttons, a focus trap, Escape to close, visible
   focus on every control, forced colors (Windows high contrast), and every page checked with
   IBM's Equal Access engine in the tests
-- SEO: metadata, canonical URL, generated Open Graph image and icons, JSON-LD,
-  `robots.txt` and `sitemap.xml`
+- SEO: metadata, canonical URLs, icons, JSON-LD, `robots.txt`, `sitemap.xml`, and a share
+  image for each page, generated from its content in the site's own design
 - Readable by AI agents: `llms.txt` with when to use the site, and every page in Markdown for
   requests with `Accept: text/markdown` (404s too)
 

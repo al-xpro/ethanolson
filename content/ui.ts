@@ -80,6 +80,15 @@ export const contactLabels = {
 // The footer's "View as an agent": the page in llms.txt, as AI agents read it
 export const agentView = { button: "View as an agent" };
 
+// What each page's share image shows, for people who can't see it (app/**/opengraph-image.tsx)
+export const shareImages = {
+  home: "Design Engineer: a black metal optical illusion, lit by white strips",
+  about: "About Ethan Olson: a black and white portrait, in profile, at work",
+  services: "Services: a timeline of the four services",
+  works: "Works: the list of projects, with the cover of Mirelle Health",
+  contact: "Contact: the words \"Let's build it\" in large letters",
+};
+
 export const notFoundPage = {
   subTitle: "Error 404",
   title: "Lost in the grid",
