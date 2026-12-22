@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
 import { ServicesPageView } from "@/components/cms/pages/services";
 import { loadServices } from "@/lib/cms/load";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Services",
   description:
     "Product design, interactive front ends, back ends and APIs, and performance: what Ethan Olson offers, and how he works.",
-  alternates: { canonical: "/services", types: { "text/markdown": "/services.md" } },
-};
+  path: "/services",
+});
 
 export default async function ServicesPage() {
   const { content } = await loadServices();

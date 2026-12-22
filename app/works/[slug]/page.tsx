@@ -5,6 +5,7 @@ import { loadWorks } from "@/lib/cms/load";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { workSchema } from "@/lib/schema";
 import { TrackView } from "@/lib/analytics";
+import { pageMetadata } from "@/lib/metadata";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -20,14 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const work = (await loadWorks()).works.find((item) => item.slug === slug);
   if (!work) return {};
-  return {
-    title: work.title,
-    description: work.summary,
-    alternates: {
-      canonical: `/works/${work.slug}`,
-      types: { "text/markdown": `/works/${work.slug}.md` },
-    },
-  };
+  return pageMetadata({ title: work.title, description: work.summary, path: `/works/${work.slug}` });
 }
 
 export default async function WorkRoute({ params }: Props) {

@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import { ContactPageView } from "@/components/cms/pages/contact";
 import { loadContact } from "@/lib/cms/load";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Contact",
   description: "Tell Ethan Olson about your product: a short form, or an e-mail.",
-  alternates: { canonical: "/contact", types: { "text/markdown": "/contact.md" } },
-};
+  path: "/contact",
+});
 
 export default async function ContactPage() {
   const { content } = await loadContact();
