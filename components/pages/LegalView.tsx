@@ -72,7 +72,7 @@ export function LegalView({ page }: { page: LegalPage }) {
       <SectionMinimap items={items} active={visible} label={legalLabels.onThisPage} region={body} />
 
       <div className="grid gap-12 lg:grid-cols-[1fr_2.4fr] xl:gap-[5vw]">
-        <aside className="lg:sticky lg:top-32 xl:top-[8vw] self-start">
+        <div className="lg:sticky lg:top-32 xl:top-[8vw] self-start">
           <p className="text-xs xl:text-[0.8vw] tracking-[0.3rem] uppercase text-white/50">
             {legalLabels.updated} {formatDate(page.updated)}
           </p>
@@ -98,7 +98,7 @@ export function LegalView({ page }: { page: LegalPage }) {
               })}
             </ol>
           </nav>
-        </aside>
+        </div>
 
         <div ref={body} className="flex flex-col gap-14 xl:gap-[3.5vw] max-w-3xl xl:max-w-[48vw]">
           <p className="text-xl sm:text-2xl xl:text-[1.8vw] leading-snug text-white/85 text-pretty">

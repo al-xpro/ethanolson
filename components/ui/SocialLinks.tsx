@@ -1,4 +1,5 @@
 import { FaGithub, FaInstagram, FaLinkedin, FaYoutube } from "react-icons/fa";
+import { NewTabNote } from "@/components/ui/NewTabNote";
 import { site, type SocialLink } from "@/content/site";
 
 const icons: Record<SocialLink["name"], React.ReactNode> = {
@@ -30,6 +31,7 @@ export function SocialLinks({
               <span className={iconClassName}>{icons[social.name]}</span>
               {social.name}
             </span>
+            <NewTabNote />
           </a>
         </li>
       ))}

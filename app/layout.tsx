@@ -65,14 +65,16 @@ export default async function RootLayout({
           type="text/llms.txt"
           dangerouslySetInnerHTML={{ __html: llms.replace(/<\/script/gi, "<\\/script") }}
         />
-        <a
-          href="#main"
-          className="fixed left-4 top-4 z-300 -translate-y-24 rounded-full bg-white px-6 py-3 text-sm uppercase tracking-widest text-black focus-visible:translate-y-0"
-        >
-          Skip to content
-        </a>
         <SmoothScroll>
-          <Navbar ctaLabel={settings.navbarCta} />
+          <header>
+            <a
+              href="#main"
+              className="fixed left-4 top-4 z-300 -translate-y-24 rounded-full bg-white px-6 py-3 text-sm uppercase tracking-widest text-black focus-visible:translate-y-0"
+            >
+              Skip to content
+            </a>
+            <Navbar ctaLabel={settings.navbarCta} />
+          </header>
           <main id="main" className="relative w-full min-h-screen">
             {children}
           </main>

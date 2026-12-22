@@ -5,7 +5,7 @@ import { CmsImage } from "@/components/cms/CmsImage";
 import { PillLink } from "@/components/ui/PillLink";
 import type { AboutPage } from "@/lib/cms/model";
 import { editable } from "@/lib/cms/editable";
-import { gsap, useGSAP, MOTION_OK, ScrollTrigger, SplitText } from "@/lib/gsap";
+import { gsap, useGSAP, MOTION_OK, ScrollTrigger, splitText } from "@/lib/gsap";
 
 const label = "text-xs xl:text-[0.8vw] tracking-[0.3rem] uppercase text-white/50";
 const sectionTitle = "text-4xl sm:text-6xl xl:text-[4.5vw] uppercase leading-none";
@@ -18,8 +18,7 @@ export function AboutView({ content: aboutPage }: { content: AboutPage }) {
       gsap.matchMedia().add(MOTION_OK, () => {
         // Story: each line slides up out of its own mask
         gsap.utils.toArray<HTMLElement>(".about-story p").forEach((paragraph) => {
-          // aria "none": a <p> can't carry an aria-label, and split lines read the same
-          const split = SplitText.create(paragraph, { type: "lines", mask: "lines", aria: "none" });
+          const split = splitText(paragraph, { type: "lines", mask: "lines" });
           gsap.from(split.lines, {
             yPercent: 100,
             stagger: 0.08,
@@ -106,17 +105,17 @@ export function AboutView({ content: aboutPage }: { content: AboutPage }) {
         </h2>
         <ol>
           {aboutPage.experience.map((job, index) => (
-            <li
-              key={index}
-              {...editable(job)}
-              className="experience-row grid gap-3 md:grid-cols-[1fr_1.4fr_2fr] md:gap-8 xl:gap-[3vw] border-t border-white/20 py-8 xl:py-[2vw]"
-            >
-              <span className="text-sm xl:text-[1vw] text-white/50 tabular-nums">{job.period}</span>
-              <span className="flex flex-col gap-1">
-                <span className="text-xl xl:text-[1.6vw]">{job.role}</span>
-                <span className="text-sm xl:text-[1vw] text-white/60">{job.company}</span>
-              </span>
-              <span className="text-base xl:text-[1.15vw] leading-relaxed text-white/70">{job.text}</span>
+            <li key={index} {...editable(job)}>
+              {/* The wipe clips this box, not the <li>: a list whose items are clipped away
+                  counts as empty for accessibility checkers */}
+              <div className="experience-row grid gap-3 md:grid-cols-[1fr_1.4fr_2fr] md:gap-8 xl:gap-[3vw] border-t border-white/20 py-8 xl:py-[2vw]">
+                <span className="text-sm xl:text-[1vw] text-white/50 tabular-nums">{job.period}</span>
+                <span className="flex flex-col gap-1">
+                  <span className="text-xl xl:text-[1.6vw]">{job.role}</span>
+                  <span className="text-sm xl:text-[1vw] text-white/60">{job.company}</span>
+                </span>
+                <span className="text-base xl:text-[1.15vw] leading-relaxed text-white/70">{job.text}</span>
+              </div>
             </li>
           ))}
         </ol>
@@ -184,7 +183,7 @@ export function AboutView({ content: aboutPage }: { content: AboutPage }) {
       </section>
 
       <div className="flex flex-col items-center gap-6 pb-24 xl:pb-[6vw] px-5 text-center">
-        <p className="text-3xl sm:text-5xl xl:text-[3.5vw] uppercase text-balance leading-none">{aboutPage.ctaTitle}</p>
+        <h2 className="text-3xl sm:text-5xl xl:text-[3.5vw] uppercase text-balance leading-none">{aboutPage.ctaTitle}</h2>
         <PillLink href="/contact">{aboutPage.ctaLabel}</PillLink>
       </div>
     </div>

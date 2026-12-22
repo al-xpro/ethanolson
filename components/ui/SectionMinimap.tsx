@@ -75,12 +75,12 @@ export function SectionMinimap({
         // 20px wide to fit the gutter; the invisible ::before widens the touch target
         className="relative flex w-5 flex-col items-start gap-2 rounded-r-2xl border border-l-0 border-white/25 bg-[#161616]/90 py-4 pl-1.5 backdrop-blur before:absolute before:-inset-y-2 before:left-0 before:-right-4 transition-colors duration-300 hover:border-white"
       >
-        <span className="sr-only">{label}</span>
+        <span className="visually-hidden">{label}</span>
         {items.map((item) => (
           <span
             key={item.id}
             aria-hidden
-            className={`block h-0.5 rounded-full transition-[width,background-color] duration-500 ${
+            className={`minimap-tick block h-0.5 rounded-full transition-[width,background-color] duration-500 ${
               active.includes(item.id) ? "w-2.5 bg-white" : "w-1.5 bg-white/35"
             }`}
           />

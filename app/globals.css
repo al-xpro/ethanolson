@@ -31,10 +31,37 @@ body {
   }
 }
 
-/* Outlined display type, used for the large scrolling words */
+/* Read out by assistive tech, but not shown. Tailwind's sr-only hides with clip-path, which
+   accessibility checkers (IBM's) take for hidden from everyone; clip isn't. */
+@utility visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* Outlined display type, used for the large scrolling words. Only the fill is transparent: the
+   text keeps the outline's color, so its contrast can be measured */
 .text-outline {
-  color: transparent;
-  -webkit-text-stroke: 1px rgb(255 255 255 / 0.55);
+  color: rgb(255 255 255 / 0.55);
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px currentColor;
+}
+
+/* The pieces of split text (lib/gsap.ts), and their masks */
+.split-line,
+.split-line-mask {
+  position: relative;
+  display: block;
+}
+
+.split-piece,
+.split-piece-mask {
+  position: relative;
+  display: inline-block;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -44,6 +71,39 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Forced colors (Windows high contrast) drops background colors and shadows, so whatever is
+   drawn or marked with them alone needs a system color, a border or an underline */
+@media (forced-colors: active) {
+  .menu-button {
+    border: 2px solid ButtonText;
+
+    > span {
+      background: ButtonText;
+    }
+
+    /* Inside the circle that clips it */
+    &:focus-visible {
+      outline: 3px solid Highlight;
+      outline-offset: -8px;
+    }
+  }
+
+  .minimap-tick {
+    background: ButtonText;
+  }
+
+  a[aria-current] {
+    text-decoration: underline;
+  }
+
+  [aria-selected="true"] > button,
+  [aria-pressed="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
   }
 }
 
