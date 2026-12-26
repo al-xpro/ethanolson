@@ -1,6 +1,16 @@
-# Ethan Olson | Concept Portfolio
+<p align="center">
+  <a href="https://alxpro.com"><img src=".github/assets/alxpro.png" alt="AlxPro" width="96" height="96"></a>
+</p>
 
-[![CI](https://github.com/al-xpro/ethanolson/actions/workflows/ci.yml/badge.svg)](https://github.com/al-xpro/ethanolson/actions/workflows/ci.yml)
+<h1 align="center">Ethan Olson | Concept Portfolio</h1>
+
+<p align="center">
+  A motion-rich, full-stack portfolio for a fictional design engineer.
+</p>
+
+<p align="center">
+  <a href="https://github.com/al-xpro/ethanolson/actions/workflows/ci.yml"><img src="https://github.com/al-xpro/ethanolson/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+</p>
 
 A portfolio for **Ethan Olson, a fictional design engineer**, designed and
 developed by [AlxPro](https://alxpro.com). It's a concept build: the persona, works and
